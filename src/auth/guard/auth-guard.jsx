@@ -33,6 +33,11 @@ export function AuthGuard({ children }) {
   );
 
   const checkPermissions = async () => {
+    if (CONFIG.auth.skip) {
+      setIsChecking(false);
+      return;
+    }
+
     if (loading) {
       return;
     }

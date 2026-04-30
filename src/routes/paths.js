@@ -110,6 +110,15 @@ export const paths = {
       file: `${ROOTS.DASHBOARD}/file`,
       course: `${ROOTS.DASHBOARD}/course`,
     },
+    grievance: {
+      root: `${ROOTS.DASHBOARD}/grievance`,
+      new: `${ROOTS.DASHBOARD}/grievance/new`,
+      pending: `${ROOTS.DASHBOARD}/grievance/pending`,
+      inProgress: `${ROOTS.DASHBOARD}/grievance/in-progress`,
+      disposed: `${ROOTS.DASHBOARD}/grievance/disposed`,
+      closed: `${ROOTS.DASHBOARD}/grievance/closed`,
+      lodged: `${ROOTS.DASHBOARD}/grievance/lodged`,
+    },
     user: {
       root: `${ROOTS.DASHBOARD}/user`,
       new: `${ROOTS.DASHBOARD}/user/new`,

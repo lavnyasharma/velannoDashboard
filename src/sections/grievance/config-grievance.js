@@ -1,0 +1,42 @@
+export const GRIEVANCE_ACTIONS = {
+  Pending: {
+    canAccept: true,
+    canView: true,
+    canAssign: true,
+    canClose: false,
+    canDispose: false,
+    canAIInsights: false,
+  },
+  'In-Progress': {
+    canAccept: false,
+    canView: true,
+    canAssign: false,
+    canClose: true,
+    canDispose: true,
+    canAIInsights: true,
+  },
+  Disposed: {
+    canAccept: false,
+    canView: true,
+    canAssign: false,
+    canClose: false,
+    canDispose: false,
+    canAIInsights: false,
+  },
+  Closed: {
+    canAccept: false,
+    canView: true,
+    canAssign: false,
+    canClose: false,
+    canDispose: false,
+    canAIInsights: false,
+  },
+  Lodged: {
+    canAccept: false,
+    canView: true,
+    canAssign: false,
+    canClose: false,
+    canDispose: false,
+    canAIInsights: false,
+  },
+};

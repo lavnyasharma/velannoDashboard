@@ -2,7 +2,7 @@ import { setFont, pxToRem, responsiveFontSizes } from '../styles/utils';
 
 // ----------------------------------------------------------------------
 
-export const defaultFont = 'Public Sans Variable';
+export const defaultFont = 'Inter Variable';
 
 export const primaryFont = setFont(defaultFont);
 

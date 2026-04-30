@@ -1,6 +1,7 @@
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Table from '@mui/material/Table';
+import Button from '@mui/material/Button';
 import Avatar from '@mui/material/Avatar';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
@@ -41,34 +42,30 @@ export function EcommerceBestSalesman({ title, subheader, tableData, headLabel, 
 function RowItem({ row }) {
   return (
     <TableRow>
+      <TableCell>{row.grievanceId}</TableCell>
+
+      <TableCell>{row.subject}</TableCell>
+
       <TableCell>
-        <Box sx={{ gap: 2, display: 'flex', alignItems: 'center' }}>
-          <Avatar alt={row.name} src={row.avatarUrl} />
-          {row.name}
-        </Box>
-      </TableCell>
-
-      <TableCell>{row.category}</TableCell>
-
-      <TableCell align="center">
-        <FlagIcon code={row.countryCode} />
-      </TableCell>
-
-      <TableCell align="right">{fCurrency(row.totalAmount)}</TableCell>
-
-      <TableCell align="right">
         <Label
           variant="soft"
           color={
-            (row.rank === 'Top 1' && 'primary') ||
-            (row.rank === 'Top 2' && 'secondary') ||
-            (row.rank === 'Top 3' && 'info') ||
-            (row.rank === 'Top 4' && 'warning') ||
-            'error'
+            (row.status === 'Disposed' && 'success') ||
+            (row.status === 'Closed' && 'error') ||
+            (row.status === 'In-Progress' && 'info') ||
+            'warning'
           }
         >
-          {row.rank}
+          {row.status}
         </Label>
+      </TableCell>
+
+      <TableCell align="center">{row.date}</TableCell>
+
+      <TableCell align="right">
+        <Button size="small" color="inherit">
+          View
+        </Button>
       </TableCell>
     </TableRow>
   );

@@ -18,7 +18,7 @@ import { NavVertical } from './nav-vertical';
 import { NavHorizontal } from './nav-horizontal';
 import { _account } from '../config-nav-account';
 import { Searchbar } from '../components/searchbar';
-import { _workspaces } from '../config-nav-workspace';
+// import { _workspaces } from '../config-nav-workspace';
 import { MenuButton } from '../components/menu-button';
 import { LayoutSection } from '../core/layout-section';
 import { HeaderSection } from '../core/header-section';
@@ -92,6 +92,7 @@ export function DashboardLayout({ sx, children, header, data }) {
                 data={navData}
                 layoutQuery={layoutQuery}
                 cssVars={navColorVars.section}
+                slotProps={{currentRole:localStorage.getItem("role")}}
               />
             ) : null,
             leftArea: (
@@ -110,6 +111,7 @@ export function DashboardLayout({ sx, children, header, data }) {
                   open={mobileNavOpen.value}
                   onClose={mobileNavOpen.onFalse}
                   cssVars={navColorVars.section}
+                  slotProps={{currentRole:localStorage.getItem("role")}}
                 />
                 {/* -- Logo -- */}
                 {isNavHorizontal && (
@@ -131,22 +133,22 @@ export function DashboardLayout({ sx, children, header, data }) {
                   />
                 )}
                 {/* -- Workspace popover -- */}
-                <WorkspacesPopover
+                {/* <WorkspacesPopover
                   data={_workspaces}
                   sx={{ color: 'var(--layout-nav-text-primary-color)' }}
-                />
+                /> */}
               </>
             ),
             rightArea: (
               <Box display="flex" alignItems="center" gap={{ xs: 0, sm: 0.75 }}>
                 {/* -- Searchbar -- */}
-                <Searchbar data={navData} />
+                {/* <Searchbar data={navData} /> */}
                 {/* -- Language popover -- */}
-                <LanguagePopover data={allLangs} />
+                {/* <LanguagePopover data={allLangs} /> */}
                 {/* -- Notifications popover -- */}
-                <NotificationsDrawer data={_notifications} />
+                {/* <NotificationsDrawer data={_notifications} /> */}
                 {/* -- Contacts popover -- */}
-                <ContactsPopover data={_contacts} />
+                {/* <ContactsPopover data={_contacts} /> */}
                 {/* -- Settings button -- */}
                 <SettingsButton />
                 {/* -- Account drawer -- */}
@@ -166,6 +168,7 @@ export function DashboardLayout({ sx, children, header, data }) {
             isNavMini={isNavMini}
             layoutQuery={layoutQuery}
             cssVars={navColorVars.section}
+            slotProps={{currentRole:localStorage.getItem("role")}}
             onToggleNav={() =>
               settings.onUpdateField(
                 'navLayout',

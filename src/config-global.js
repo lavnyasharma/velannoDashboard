@@ -5,9 +5,9 @@ import packageJson from '../package.json';
 // ----------------------------------------------------------------------
 
 export const CONFIG = {
-  appName: 'Minimal UI',
+  appName: 'SRA Dashboard',
   appVersion: packageJson.version,
-  serverUrl: process.env.REACT_APP_SERVER_URL ?? '',
+  serverUrl: '',
   assetsDir: process.env.REACT_APP_ASSETS_DIR ?? '',
   /**
    * Auth

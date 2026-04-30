@@ -22,6 +22,11 @@ export function GuestGuard({ children }) {
   const returnTo = searchParams.get('returnTo') || CONFIG.auth.redirectPath;
 
   const checkPermissions = async () => {
+    if (CONFIG.auth.skip) {
+      setIsChecking(false);
+      return;
+    }
+
     if (loading) {
       return;
     }

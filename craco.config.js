@@ -1,5 +1,13 @@
 
 module.exports = {
+  devServer: {
+    proxy: {
+      '/api': {
+        target: 'https://mahasetu.corover.ai',
+        changeOrigin: true,
+      },
+    },
+  },
   webpack: {
     configure: {
       ignoreWarnings: [

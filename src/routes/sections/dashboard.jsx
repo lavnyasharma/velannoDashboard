@@ -66,6 +66,13 @@ const PermissionDeniedPage = lazy(() => import('src/pages/dashboard/permission')
 const ParamsPage = lazy(() => import('src/pages/dashboard/params'));
 const BlankPage = lazy(() => import('src/pages/dashboard/blank'));
 
+// Grievance
+const GrievancePendingPage = lazy(() => import('src/pages/dashboard/grievance/pending'));
+const GrievanceInProgressPage = lazy(() => import('src/pages/dashboard/grievance/in-progress'));
+const GrievanceDisposedPage = lazy(() => import('src/pages/dashboard/grievance/disposed'));
+const GrievanceClosedPage = lazy(() => import('src/pages/dashboard/grievance/closed'));
+const GrievanceLodgedPage = lazy(() => import('src/pages/dashboard/grievance/lodged'));
+
 // ----------------------------------------------------------------------
 
 const layoutContent = (
@@ -88,6 +95,17 @@ export const dashboardRoutes = [
       { path: 'booking', element: <OverviewBookingPage /> },
       { path: 'file', element: <OverviewFilePage /> },
       { path: 'course', element: <OverviewCoursePage /> },
+      {
+        path: 'grievance',
+        children: [
+          { element: <GrievancePendingPage />, index: true },
+          { path: 'pending', element: <GrievancePendingPage /> },
+          { path: 'in-progress', element: <GrievanceInProgressPage /> },
+          { path: 'disposed', element: <GrievanceDisposedPage /> },
+          { path: 'closed', element: <GrievanceClosedPage /> },
+          { path: 'lodged', element: <GrievanceLodgedPage /> },
+        ],
+      },
       {
         path: 'user',
         children: [

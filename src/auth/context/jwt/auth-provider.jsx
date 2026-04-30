@@ -1,9 +1,13 @@
 import { useMemo, useEffect, useCallback } from 'react';
 
 import { useSetState } from 'src/hooks/use-set-state';
+import { toast } from 'sonner';
+import { signOut } from 'firebase/auth';
+
 
 import axios, { endpoints } from 'src/utils/axios';
 
+import { CONFIG } from 'src/config-global';
 import { STORAGE_KEY } from './constant';
 import { AuthContext } from '../auth-context';
 import { setSession, isValidToken } from './utils';
@@ -19,25 +23,34 @@ export function AuthProvider({ children }) {
   const checkUserSession = useCallback(async () => {
     try {
       const accessToken = sessionStorage.getItem(STORAGE_KEY);
+      const role = localStorage.getItem('role');
 
       if (accessToken && isValidToken(accessToken)) {
         setSession(accessToken);
 
-        const res = await axios.get(endpoints.auth.me);
-
-        const { user } = res.data;
-
-        setState({ user: { ...user, accessToken }, loading: false });
+        setState({
+          user: {
+            id: '1',
+            displayName: 'Admin',
+            role: role || 'admin',
+            accessToken,
+          },
+          loading: false,
+        });
       } else {
         setState({ user: null, loading: false });
       }
     } catch (error) {
-      console.error(error);
+      console.error("Error during session check:", error);
       setState({ user: null, loading: false });
     }
   }, [setState]);
 
+
   useEffect(() => {
+    if (CONFIG.auth.skip) {
+      localStorage.setItem('role', 'admin');
+    }
     checkUserSession();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -48,20 +61,29 @@ export function AuthProvider({ children }) {
 
   const status = state.loading ? 'loading' : checkAuthenticated;
 
+  const logout = useCallback(async () => {
+    try {
+      setState({ user: null });
+    } catch (error) {
+      console.error(error);
+    }
+  }, [setState]);
+
   const memoizedValue = useMemo(
     () => ({
       user: state.user
         ? {
-            ...state.user,
-            role: state.user?.role ?? 'admin',
-          }
+          ...state.user,
+          role: state.user?.role ?? 'admin',
+        }
         : null,
       checkUserSession,
+      logout,
       loading: status === 'loading',
       authenticated: status === 'authenticated',
       unauthenticated: status === 'unauthenticated',
     }),
-    [checkUserSession, state.user, status]
+    [checkUserSession, logout, state.user, status]
   );
 
   return <AuthContext.Provider value={memoizedValue}>{children}</AuthContext.Provider>;

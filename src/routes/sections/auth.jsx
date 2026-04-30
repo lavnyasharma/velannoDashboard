@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Outlet } from 'react-router-dom';
 
 import { AuthSplitLayout } from 'src/layouts/auth-split';
@@ -6,8 +6,24 @@ import { AuthSplitLayout } from 'src/layouts/auth-split';
 import { SplashScreen } from 'src/components/loading-screen';
 
 import { GuestGuard } from 'src/auth/guard';
+import { useRouter } from 'src/routes/hooks';
+import { signOut } from 'src/auth/context/jwt';
 
 // ----------------------------------------------------------------------
+
+function LogoutHandler() {
+  const router = useRouter();
+
+  useEffect(() => {
+    const performLogout = async () => {
+      await signOut();
+      router.replace('/');
+    };
+    performLogout();
+  }, [router]);
+
+  return <SplashScreen />;
+}
 
 /** **************************************
  * Jwt
@@ -259,6 +275,16 @@ export const authRoutes = [
         <Outlet />
       </Suspense>
     ),
-    children: [authJwt, authAmplify, authFirebase, authAuth0, authSupabase],
+    children: [
+      {
+        path: 'logout',
+        element: (
+          <Suspense fallback={<SplashScreen />}>
+            <LogoutHandler />
+          </Suspense>
+        ),
+      },
+      authJwt, authAmplify, authFirebase, authAuth0, authSupabase
+    ],
   },
 ];
