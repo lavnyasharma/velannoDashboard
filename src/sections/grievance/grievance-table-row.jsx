@@ -27,13 +27,16 @@ export function GrievanceTableRow({
   onSelectRow,
   onCloseRow,
   onDisposeRow,
-  onAIInsights 
+  onAIInsights,
+  currentStatus
 }) {
   const popover = usePopover();
 
+  const statusToUse = currentStatus || row.status;
+
   const actions = 
-    GRIEVANCE_ACTIONS[row.status] || 
-    GRIEVANCE_ACTIONS[Object.keys(GRIEVANCE_ACTIONS).find(key => key.toLowerCase() === row.status?.toLowerCase())] ||
+    GRIEVANCE_ACTIONS[statusToUse] || 
+    GRIEVANCE_ACTIONS[Object.keys(GRIEVANCE_ACTIONS).find(key => key.toLowerCase() === statusToUse?.toLowerCase())] ||
     {
       canAccept: false,
       canView: true,
@@ -42,6 +45,8 @@ export function GrievanceTableRow({
       canDispose: false,
       canAIInsights: false,
     };
+
+  const activeActions = Object.entries(actions).filter(([key, value]) => value === true);
 
   return (
     <>
@@ -109,7 +114,7 @@ export function GrievanceTableRow({
         </TableCell>
 
         <TableCell align="right" sx={{ px: 1 }}>
-          {Object.values(actions).filter(Boolean).length === 1 ? (
+          {activeActions.length === 1 ? (
             <>
               {actions.canView && (
                 <Button
@@ -178,7 +183,7 @@ export function GrievanceTableRow({
                 </Button>
               )}
             </>
-          ) : (
+          ) : activeActions.length > 0 ? (
             <Button
               size="small"
               color="inherit"
@@ -188,7 +193,7 @@ export function GrievanceTableRow({
             >
               Actions
             </Button>
-          )}
+          ) : null}
         </TableCell>
       </TableRow>
 

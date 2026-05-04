@@ -36,17 +36,15 @@ export function SimpleLayout({ sx, children, header, content }) {
             leftArea: <Logo />,
             rightArea: (
               <Box display="flex" alignItems="center" gap={{ xs: 1, sm: 1.5 }}>
-                {/* -- Help link -- */}
-                <Link
+                {/* <Link
                   href={paths.faqs}
                   component={RouterLink}
                   color="inherit"
                   sx={{ typography: 'subtitle2' }}
                 >
                   Need help?
-                </Link>
-                {/* -- Settings button -- */}
-                <SettingsButton />
+                </Link> */}
+                {/* <SettingsButton /> */}
               </Box>
             ),
           }}

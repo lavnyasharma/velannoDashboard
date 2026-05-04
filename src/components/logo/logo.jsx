@@ -10,13 +10,13 @@ import { logoClasses } from './classes';
 
 export const Logo = forwardRef(
   (
-    { width, href = '/', height, isSingle = true, disableLink = false, className, sx, ...other },
+    { width, href = '/', height, isMini = false, isSingle = true, disableLink = false, className, sx, ...other },
     ref
   ) => {
     const theme = useTheme();
 
     const baseSize = {
-      width: width ?? 160,
+      width: width ?? (isMini ? 40 : 160),
       height: height ?? 40,
     };
 
@@ -37,7 +37,11 @@ export const Logo = forwardRef(
         }}
         {...other}
       >
-        <img src="/assets/images/logo/logo.svg" alt="SRA Logo" style={{ width: '100%', height: '100%' }} />
+        <img 
+          src={isMini ? '/logo/sra_small.png' : '/logo/sra_big.png'} 
+          alt="SRA Logo" 
+          style={{ width: '100%', height: '100%', objectFit: 'contain' }} 
+        />
       </Box>
     );
   }

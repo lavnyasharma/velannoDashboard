@@ -17,7 +17,7 @@ function LogoutHandler() {
   useEffect(() => {
     const performLogout = async () => {
       await signOut();
-      router.replace('/');
+      window.location.href = '/auth/jwt/sign-in';
     };
     performLogout();
   }, [router]);

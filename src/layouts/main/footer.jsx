@@ -20,7 +20,7 @@ import { Logo } from 'src/components/logo';
 
 const LINKS = [
   {
-    headline: 'Minimal',
+    headline: 'SRA',
     children: [
       { name: 'About us', href: paths.about },
       { name: 'Contact us', href: paths.contact },

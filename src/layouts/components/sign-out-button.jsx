@@ -3,7 +3,7 @@ import { useAuth0 } from '@auth0/auth0-react';
 
 import Button from '@mui/material/Button';
 
-import { useRouter } from 'src/routes/hooks';
+import { paths } from 'src/routes/paths';
 
 import { CONFIG } from 'src/config-global';
 
@@ -26,8 +26,6 @@ const signOut =
 // ----------------------------------------------------------------------
 
 export function SignOutButton({ onClose, ...other }) {
-  const router = useRouter();
-
   const { checkUserSession } = useAuthContext();
 
   const { logout: signOutAuth0 } = useAuth0();
@@ -38,24 +36,24 @@ export function SignOutButton({ onClose, ...other }) {
       await checkUserSession?.();
 
       onClose?.();
-      router.refresh();
+      window.location.href = paths.auth.jwt.signIn;
     } catch (error) {
       console.error(error);
       toast.error('Unable to logout!');
     }
-  }, [checkUserSession, onClose, router]);
+  }, [checkUserSession, onClose]);
 
   const handleLogoutAuth0 = useCallback(async () => {
     try {
       await signOutAuth0();
 
       onClose?.();
-      router.refresh();
+      window.location.href = paths.auth.jwt.signIn;
     } catch (error) {
       console.error(error);
       toast.error('Unable to logout!');
     }
-  }, [onClose, router, signOutAuth0]);
+  }, [onClose, signOutAuth0]);
 
   return (
     <Button

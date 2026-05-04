@@ -137,7 +137,7 @@ export function GrievanceListView({ status = 'Pending' }) {
     setAiLoading(true);
     try {
       const response = await getAIAssistance(row.grievanceId);
-      setAiInsights(response.data?.assistance || response.data?.ai_response || 'No insights found.');
+      setAiInsights(response.data);
     } catch (error) {
       console.error(error);
       toast.error('Failed to get AI insights');
@@ -338,6 +338,7 @@ export function GrievanceListView({ status = 'Pending' }) {
                         onCloseRow={() => handleCloseGrievance(row)}
                         onDisposeRow={() => handleDisposeGrievance(row)}
                         onAIInsights={() => handleAIInsights(row)}
+                        currentStatus={currentStatus}
                       />
                     ))}
 
@@ -390,6 +391,7 @@ export function GrievanceListView({ status = 'Pending' }) {
         insights={aiInsights}
         loading={aiLoading}
         grievanceId={selectedGrievance?.grievanceId}
+        priorityScore={selectedGrievance?.priority_score}
       />
 
       <GrievanceLodgeDialog
