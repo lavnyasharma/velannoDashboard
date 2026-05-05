@@ -17,7 +17,7 @@ export function Section({
   layoutQuery,
   methods,
   title = 'Manage the job',
-  imgUrl = `${CONFIG.assetsDir}/assets/illustrations/illustration-dashboard.webp`,
+  imgUrl = `/logo/Frame 1000005151.svg`,
   subtitle = 'More effectively with optimized workflows.',
   ...other
 }) {
